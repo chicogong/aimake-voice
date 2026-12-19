@@ -2,7 +2,7 @@ name: Deploy Frontend
 
 on:
   push:
-    branches: [master]
+    branches: [main]
     paths:
       - 'frontend/**'
       - '.github/workflows/deploy-frontend.yml'
@@ -47,6 +47,6 @@ jobs:
           projectName: aimake-app
           directory: frontend/dist
           # Must match the project's production branch in the Cloudflare dashboard,
-          # otherwise the deploy lands as a preview alias (e.g. master.aimake-app.pages.dev).
-          branch: master
+          # otherwise the deploy lands as a preview alias (e.g. main.aimake-app.pages.dev).
+          branch: main
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
