@@ -1,11 +1,9 @@
 name: Deploy to Cloudflare Pages
 
 on:
-  push:
-    branches:
-      - master
-    paths:
-      - 'website/**'
+  workflow_dispatch:
+  # NOTE: Cloudflare Pages project `aimake-landing` was retired on 2026-12-12;
+  # kept manual-only so website/ changes on main do not target a deleted project.
 
 permissions:
   contents: read
