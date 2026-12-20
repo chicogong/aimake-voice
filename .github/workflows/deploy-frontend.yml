@@ -34,10 +34,15 @@ jobs:
         run: cd frontend && npx vitest run
 
       - name: Build
-        # Vite loads VITE_* from frontend/.env.production at build time —
-        # don't pass them via `env:` here, since GH-secret-backed vars that
-        # resolve to empty silently override the committed .env file.
-        run: cd frontend && npm run build
+        # Vite loads VITE_* from frontend/.env.production at build time when present.
+        # Only export GitHub Repository Variables when non-empty so unset vars never
+        # override .env.production with empty strings.
+        run: |
+          if [ -n "${{ vars.VITE_API_URL }}" ]; then export VITE_API_URL="${{ vars.VITE_API_URL }}"; fi
+          if [ -n "${{ vars.VITE_CLERK_PUBLISHABLE_KEY }}" ]; then export VITE_CLERK_PUBLISHABLE_KEY="${{ vars.VITE_CLERK_PUBLISHABLE_KEY }}"; fi
+          if [ -n "${{ vars.VITE_APP_NAME }}" ]; then export VITE_APP_NAME="${{ vars.VITE_APP_NAME }}"; fi
+          if [ -n "${{ vars.VITE_APP_URL }}" ]; then export VITE_APP_URL="${{ vars.VITE_APP_URL }}"; fi
+          cd frontend && npm run build
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/pages-action@v1
