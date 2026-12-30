@@ -1,36 +1,38 @@
 # AIMake
 
-> AIMake 是一个网页端 AI 语音内容生成工具。用户可以输入文本或文章链接，生成播客、有声书和配音音频。仓库 README 将产品描述为面向发布场景的播客创作工具。
+> AIMake 是一个网页端 AI 语音内容生成工具。用户可以输入文本或文章链接，生成播客、有声书和配音音频。
 
 线上入口：https://app.aimake.cc/
 
 ## 产品定位
 
-README 写明的目标是把文章、PDF 或 URL 转成可分发的播客，并补足从创作到发布的环节。README 同时把脚本编辑、RSS 导出和平台发布标为尚未完成，见下文。
+AIMake 的目标是帮助创作者把文章、PDF 或 URL 转成可分发的播客。目前可以输入文本或文章链接来生成音频；脚本编辑、RSS 导出和平台发布尚未完成。
 
-适合的使用者，按 README：
+适合的使用者：
 
 - 内容创作者：把公众号文章或博客转成播客
 - 知识付费博主：把文字教程或长文研报转成音频
-- 企业培训部门：把内部文档或 PDF 手册转成便于收听的音频
+- 企业培训部门：把内部文档中的文本转成便于收听的音频
 
 ## 页面
 
-- [创建音频](https://app.aimake.cc/): 输入文本或 URL。页面提供播客、有声书、配音三种内容类型。播客为双人对话，有声书为叙述式朗读，配音为精炼旁白。
-- 任务详情页路径为 /jobs/:id，需要具体任务编号，因此不提供固定链接
+- [创建音频](https://app.aimake.cc/): 输入文本或 URL。内容类型包括播客（双人对话）、有声书（叙述式朗读）、配音（精炼旁白）、教育（讲解式内容），也可以选择自动检测。
+- 每次生成的任务都有独立的详情页，地址为 https://app.aimake.cc/jobs/ 加上该任务的编号，可从历史记录进入。
 - [历史记录](https://app.aimake.cc/history): 查看历史生成任务
-- [价格](https://app.aimake.cc/pricing): 页面列出免费版、Pro 和团队版
+- [价格](https://app.aimake.cc/pricing): 查看免费版、Pro 和团队版
 
-## 当前功能完成度
-
-来源：仓库 README 的功能完成度表。
+## 当前功能状态
 
 已实现：
 
 - 文本/URL 解析：支持直接粘贴长文本或文章链接
 - AI 播客脚本生成：接入 DeepSeek LLM，生成双人对话脚本
 - 多音色 TTS 生成：接入 SiliconFlow TTS，支持多种音色
-- 用户系统与支付：Clerk 鉴权 + Stripe 订阅支付体系
+- 用户系统：使用 Clerk 注册和登录
+
+尚未上线：
+
+- 付费订阅：支付功能尚未上线，即将推出。目前点击升级 Pro 会提示“支付功能即将上线”
 
 开发中：
 
@@ -41,24 +43,24 @@ README 写明的目标是把文章、PDF 或 URL 转成可分发的播客，并�
 - RSS Feed 导出：为每个节目生成标准播客 RSS
 - 一键发布平台：API 对接 Spotify / Apple Podcasts
 
-## 价格页列出的套餐
+## 套餐
 
-来源：frontend/src/pages/PricingPage.tsx。以下是页面文案，不代表路线图功能已经上线。
+付费订阅尚未开放。以下是价格页列出的套餐和价格，付费套餐中的 RSS 订阅和一键发布功能尚未上线。
 
-- 免费版：¥0，永久免费。页面写明每月 10 分钟额度、6 种基础音色、MP3 格式下载、标准语速调节、历史记录保留 7 天。
-- Pro：¥99/月。页面写明每月 300 分钟额度、全部 20+ 种音色、MP3 / WAV 格式下载、语速和音调调节、双人播客生成、历史记录永久保留。页面还列出自动生成专属 RSS 订阅源，以及一键发布到 Spotify / Apple Podcasts / 小宇宙；README 将这两项标为路线图。
-- 团队版：¥499/月。页面写明无限生成额度、全部音色和专属定制、API 接口访问、多成员协作。
+- 免费版：¥0，永久免费。每月 10 分钟额度、6 种基础音色、MP3 格式下载、标准语速调节、历史记录保留 7 天。
+- Pro：¥99/月。计划提供每月 300 分钟额度、全部 20+ 种音色、MP3 / WAV 格式下载、语速和音调调节、双人播客生成、历史记录永久保留，以及自动生成专属 RSS 订阅源和一键发布到 Spotify / Apple Podcasts / 小宇宙。
+- 团队版：¥499/月。计划提供无限生成额度、全部音色和专属定制、API 接口访问、多成员协作。如需团队版，可通过价格页联系销售。
 
-## 架构
+## 技术架构
 
-- Frontend：React + Vite + Tailwind + shadcn/ui，线上地址 https://app.aimake.cc/
-- API：Cloudflare Workers + Hono + D1 + R2 + KV
-- Agent Service：Node.js + @tencent-ai/agent-sdk + SiliconFlow TTS
+- 前端：React + Vite + Tailwind + shadcn/ui
+- API：Cloudflare Workers + Hono。数据库使用 Cloudflare D1；R2 尚未配置，当前生成的音频存储在 Cloudflare KV 中
+- 音频生成服务：Node.js + @tencent-ai/agent-sdk + SiliconFlow TTS
 - 认证：Clerk
-- 支付：Stripe
+- 支付：尚未上线，即将推出
 
 ## Optional
 
 - [源代码](https://github.com/chicogong/aimake-voice): GitHub 仓库
 - [站点地图](https://app.aimake.cc/sitemap.xml): 当前只列出首页
-- [简要说明](https://app.aimake.cc/llms.txt): 较短的 llms.txt
+- [简要说明](https://app.aimake.cc/llms.txt): 较短的产品介绍
