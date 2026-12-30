@@ -1,0 +1,30 @@
+# AIMake
+
+> AIMake 是一个网页端 AI 语音内容生成工具。用户可以输入文本或文章链接，生成播客、有声书和配音音频。
+
+线上入口：https://app.aimake.cc/
+
+## 页面
+
+- [创建音频](https://app.aimake.cc/): 输入文本或 URL，选择播客、有声书、配音、教育等类型，也可以使用自动检测
+- [历史记录](https://app.aimake.cc/history): 查看已创建的生成任务
+- [价格](https://app.aimake.cc/pricing): 查看各档套餐
+
+## 已实现
+
+- 文本和 URL 解析：支持粘贴长文本或文章链接
+- AI 播客脚本生成：接入 DeepSeek，生成双人对话脚本
+- 多音色语音生成：接入 SiliconFlow TTS
+- 用户系统：使用 Clerk 注册和登录
+
+## 尚未完成
+
+- 支付：当前暂不提供支付功能
+- 脚本编辑器：开发中，计划允许在生成语音前调整对话文本
+- RSS Feed 导出：路线图
+- 一键发布到 Spotify 或 Apple Podcasts：路线图
+
+## Optional
+
+- [源代码](https://github.com/chicogong/aimake-voice): GitHub 仓库
+- [完整说明](https://app.aimake.cc/llms-full.txt): 更完整的产品说明
